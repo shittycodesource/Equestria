@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace _3_laba_back
 {
-    public class Logic
+    public class Logic : IChatLogic
     {
         private readonly Dictionary<TcpClient, string> clients = new();
         private readonly object lockObj = new();
@@ -114,7 +114,6 @@ namespace _3_laba_back
                 }
             }
         }
-
         public List<string> GetUserList()
         {
             lock (lockObj)
